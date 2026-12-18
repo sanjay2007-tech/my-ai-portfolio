@@ -1,0 +1,182 @@
+REPOSITORY REVIEW: my-ai-portfolio
+===================================
+Reviewed from: my-ai-portfolio-main_1.zip (snapshot, 18 Dec 2026)
+Files in the zip: 4 folders, 18 files. Nothing was run; this is a read-through only.
+
+
+1. WHAT THIS REPOSITORY IS
+--------------------------
+A course portfolio for a Generative AI course, organised in four parts:
+
+  1 prompt templates/   prompt-engineering exercises (screenshots in Word files)
+  2-ai-coding/          three Colab notebooks using Hugging Face and tiktoken
+  3-productivity/       three notebooks that automate emails, slides and reports
+  4-ai-mini-project/    the Used Car Price Insight Assistant (Streamlit + Pandas + Groq)
+
+It is a student portfolio, not a single application. Part 4 is the only runnable app.
+
+
+2. FOLDER BY FOLDER
+-------------------
+
+2.1  1 prompt templates/
+  - Prompt Task 1.txt          EMPTY (2 bytes).
+  - Prompt Task-2 (2).docx     Two screenshots, no typed text. Task: classify lab feedback
+                               as Positive / Negative / Neutral. Run in two AI chat tools.
+                               Version 1 is a plain instruction. Version 2 adds three worked
+                               examples (few-shot prompting). Both returned "Positive".
+  - Prompt Task-3 (1).docx     Two screenshots, no typed text. Task: "patient electronics
+                               teacher" explains how a diode works (second-year ECE audience,
+                               5 bullets, one analogy, under 150 words, say so if unsure).
+                               One answer uses a water-valve analogy, the other a door
+                               analogy; one adds a caveat that it is not certain of exact
+                               values.
+  - "readme. md"               Name contains a space, so GitHub will not treat it as a README.
+                               Content is EMPTY.
+
+  What it shows: zero-shot vs few-shot prompting, and role + audience + format + length
+  constraints in a prompt.
+
+2.2  2-ai-coding/
+  - sentiment_ananalysis.ipynb   Hugging Face pipeline. Classifies two reviews (movie review
+                                 -> POSITIVE, restaurant review -> NEGATIVE, both score 1.0)
+                                 and then generates text with GPT-2 from the prompt "Dear
+                                 customer, thank you for". The generated text drifts off-topic
+                                 (mentions police), a good example of small-model weakness.
+  - text.ipynb                   GPT-2 with a fixed seed and no sampling. Prompt "the capital
+                                 of india is" returns "the capital of the state." (wrong,
+                                 which shows GPT-2 can state false facts).
+  - tokenizer.ipynb              Uses tiktoken (cl100k_base) to count tokens for an English
+                                 sentence, a long misspelt word, code, and Tamil text.
+                                 English sentence: 25 characters -> 7 tokens. Demonstrates
+                                 that non-English text and rare words cost more tokens.
+  - readme.md                    EMPTY.
+  Each notebook has been run; outputs are saved. All have Colab badges that link to OTHER
+  GitHub accounts (shyamganeshdurairaj/genaai and Giri-2412/genaai), so they point at the
+  original course repos, not this one.
+
+2.3  3-productivity/
+  - email_genrator.ipynb         Reads students.csv and builds a personalised result email per
+                                 student: Marks >= 80 "Excellent", >= 60 "Good progress",
+                                 below 60 "Please meet me for extra support". Prints emails;
+                                 does not send them.
+  - presentation_creation.ipynb  Reads slides.csv and builds ai_productivity.pptx with
+                                 python-pptx: 13 slides, 65 total minutes, average 80.6 words
+                                 per slide, minutes per presenter.
+  - report_generator.ipynb       Reads sales.csv, computes total, average order value, sales
+                                 by region and a month-by-region pivot, writes report.txt,
+                                 and draws a bar chart.
+  - readme.md                    EMPTY.
+  These use plain Pandas and rules, not an AI model. They are "productivity automation"
+  exercises.
+
+2.4  4-ai-mini-project/   (Used Car Price Insight Assistant)
+  - app.py            17 KB Streamlit app. Pandas finds comparable cars and decides the
+                      verdict (Fair / High / Low / Not enough data); the Groq model
+                      (openai/gpt-oss-20b) only writes text (explanation, checklist,
+                      negotiation points), and its output is validated.
+  - generate_data.py  Builds data/used_cars.csv (172 synthetic rows, seed 42).
+  - requirements.txt  streamlit, pandas, groq.
+  - .env.example      Placeholder only (GROQ_API_KEY=your_groq_api_key_here).
+  - .gitignore        Ignores .streamlit/secrets.toml and .env.
+  - test-log.md       10-test table, with the Actual (Pass/Fail) columns still BLANK.
+  - README.md         Heading skeleton only; every section is still an unfilled comment.
+  - readme.md         A second, EMPTY readme next to README.md (two files, differing only
+                      by letter case; this will clash on Windows and macOS).
+
+  Comparison: app.py and generate_data.py are byte-for-byte identical to the versions built
+  earlier in this chat for used-car-assistant.
+
+
+3. WHAT IS MISSING OR WRONG
+---------------------------
+Missing files:
+  a) 4-ai-mini-project/data/used_cars.csv
+     The app's "Use sample data" button needs this file. It is not in the zip, which is the
+     same "Sample file not found" error seen on the live app earlier.
+  b) 4-ai-mini-project/prompts/prompts.md
+     The brief requires every AI prompt to be listed in this file.
+  c) students.csv, slides.csv and sales.csv (3-productivity)
+     The three notebooks read these. They run only on the author's Colab session; for anyone
+     cloning the repo they will raise FileNotFoundError.
+  d) The output files ai_productivity.pptx and report.txt are not included either.
+
+Empty or placeholder files:
+  - Prompt Task 1.txt, "readme. md", 2-ai-coding/readme.md, 3-productivity/readme.md and
+    4-ai-mini-project/readme.md are all empty (1-2 bytes).
+  - 4-ai-mini-project/README.md has no content under any heading except "Model Used".
+  - test-log.md has no results recorded.
+
+Naming problems:
+  - "readme. md" has a space before "md".
+  - Two README files in the mini project (README.md and readme.md).
+  - Typos in file names: "sentiment_ananalysis.ipynb", "email_genrator.ipynb".
+  - Folder names contain spaces ("1 prompt templates") and start with digits.
+  - The expected folder name is "prompts", but earlier uploads to the live repo created
+    "prompt" and "Data" (capital D). Linux servers such as Streamlit Cloud treat "Data" and
+    "data" as different folders.
+
+Content quality:
+  - The prompt-task documents contain screenshots only, so the text cannot be searched, and
+    they show only the final results. They do not say what changed between version 1 and
+    version 2 of each prompt or what was learned.
+  - The notebooks have no written explanation (they are one code cell each, with no
+    markdown headings or conclusions).
+  - Colab badges link to someone else's repositories.
+
+
+4. SECURITY CHECK
+-----------------
+  - Searched every file in the zip for the text "gsk_" (the start of a Groq API key). None
+    found. .env.example holds only the placeholder.
+  - Not checked: GitHub commit history, which is not part of a zip. An earlier version of
+    the live used-car-assistant repo did contain a real key in .env.example and a
+    secrets.toml, and Git keeps old versions. If that repo is public, that key should be
+    treated as exposed and replaced in the Groq console when possible.
+
+
+5. RECOMMENDED NEXT STEPS (in priority order)
+---------------------------------------------
+  1. Add 4-ai-mini-project/data/used_cars.csv (lowercase "data") so the sample-data button
+     works.
+  2. Add 4-ai-mini-project/prompts/prompts.md (plural, lowercase).
+  3. Fill in 4-ai-mini-project/README.md: problem and dataset, workflow, tests summary,
+     prompt improvement, responsible-AI checks, and the live app link.
+  4. Fill in test-log.md with real Pass/Fail results and complete the "Prompt change and
+     re-test" table.
+  5. Delete the duplicate empty readme.md files, rename "readme. md" to README.md, and give
+     each part one short README: purpose, how to run, what it shows.
+  6. Add students.csv, slides.csv and sales.csv (or small sample versions) to
+     3-productivity, so the notebooks run for others.
+  7. Convert the prompt-task screenshots into text: show the prompt, the output, and one or
+     two lines on why the second version is better.
+  8. Replace the Colab badges with links to this repository, and fix the file name typos.
+  9. Add a top-level README.md for the whole portfolio listing the four parts and the live
+     app link.
+  10. If the Groq key was ever committed, delete it in the Groq console and create a new one.
+
+
+6. FILE INVENTORY
+-----------------
+  Size (bytes)  Path
+  ------------  ----------------------------------------------------------
+  2             1 prompt templates/Prompt Task 1.txt                 (empty)
+  203,470       1 prompt templates/Prompt Task-2 (2).docx            (2 screenshots)
+  268,966       1 prompt templates/Prompt Task-3 (1).docx            (2 screenshots)
+  1             1 prompt templates/readme. md                        (empty)
+  1             2-ai-coding/readme.md                                (empty)
+  214,339       2-ai-coding/sentiment_ananalysis.ipynb
+  128,818       2-ai-coding/text.ipynb
+  3,830         2-ai-coding/tokenizer.ipynb
+  8,114         3-productivity/email_genrator.ipynb
+  2,195         3-productivity/presentation_creation.ipynb
+  1             3-productivity/readme.md                             (empty)
+  39,322        3-productivity/report_generator.ipynb
+  36            4-ai-mini-project/.env.example
+  29            4-ai-mini-project/.gitignore
+  754           4-ai-mini-project/README.md                          (skeleton)
+  17,492        4-ai-mini-project/app.py
+  3,465         4-ai-mini-project/generate_data.py
+  1             4-ai-mini-project/readme.md                          (empty)
+  22            4-ai-mini-project/requirements.txt
+  2,237         4-ai-mini-project/test-log.md                        (results blank)
